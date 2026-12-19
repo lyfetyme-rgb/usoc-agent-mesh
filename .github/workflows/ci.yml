@@ -104,3 +104,6 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
+          # Out-of-scope trees are not owned/deployed by USOC mesh; their lockfiles
+          # are scanned in their own repos/pipelines.
+          skip-dirs: gateway-cloud-functions,h-lift,atlas
