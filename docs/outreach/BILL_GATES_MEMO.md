@@ -60,5 +60,5 @@ We’re recruiting volunteers to turn this into a usable standard and reference 
 
 If you’re willing, I’d value your blunt feedback: what would make this credible enough to matter?
 
-**Contact:** (add your preferred email / X / LinkedIn / Discord here)  
+**Contact:** GitHub [@lyfetyme-rgb](https://github.com/lyfetyme-rgb) · [project issues](https://github.com/lyfetyme-rgb/usoc-agent-mesh/issues)  
 **Project:** Shawn, USOC Mesh / @lyfetyme-rgb

@@ -77,7 +77,7 @@ If this fits your coverage, I’d be happy to share a short demo and the roadmap
 
 Best,
 Shawn
-[contact]
+GitHub: @lyfetyme-rgb (https://github.com/lyfetyme-rgb/usoc-agent-mesh)
 
 ## Short FAQ (for comments/interviews)
 

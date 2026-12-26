@@ -103,7 +103,8 @@ Use this as a GitHub Issue template, Google Form, or Discord intake form.
 
 ## Maintainer contact
 - GitHub issues: https://github.com/lyfetyme-rgb/usoc-agent-mesh/issues
-- (Add a Discord/Slack/email contact here)
+- GitHub: [@lyfetyme-rgb](https://github.com/lyfetyme-rgb)
+- Direct contact: (add Discord/Slack/email when available)
 
 ---
 *If you’re new to open source: that’s welcome here. Tell us where you’re stuck and we’ll help you get your first contribution across the line.*
