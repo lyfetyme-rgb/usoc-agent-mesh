@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-K8S = ROOT / "deploy" / "kubernetes"
+K8S = ROOT / "deploy" / "kubernetes" / "base"
 MANIFESTS = sorted(K8S.glob("*.yaml"))
 EXAMPLES = sorted(K8S.glob("*.example"))
 
@@ -20,6 +20,8 @@ EXAMPLES = sorted(K8S.glob("*.example"))
 def load_manifests() -> list[dict]:
     docs: list[dict] = []
     for path in MANIFESTS:
+        if path.name == "kustomization.yaml":
+            continue
         for doc in yaml.safe_load_all(path.read_text(encoding="utf-8")):
             if doc:
                 doc["_source"] = path.name
@@ -28,6 +30,9 @@ def load_manifests() -> list[dict]:
 
 
 DOCS = load_manifests()
+CLUSTER_SCOPED_KINDS = frozenset(
+    {"ValidatingAdmissionPolicy", "ValidatingAdmissionPolicyBinding"}
+)
 
 
 def by_kind(kind: str) -> list[dict]:
@@ -55,7 +60,7 @@ def test_manifest_set_is_parseable_and_scoped_to_one_namespace():
         "20-network-policies.yaml",
         "30-dashboard-proxy.yaml",
     }
-    # Templates carry a .example suffix so `kubectl apply -f .` never creates
+    # Templates carry a .example suffix so `kubectl apply -k` never creates
     # a usable-looking Secret or an unauthenticated public Ingress.
     assert {p.name for p in EXAMPLES} == {
         "01-secrets.example.yaml.example",
@@ -65,7 +70,16 @@ def test_manifest_set_is_parseable_and_scoped_to_one_namespace():
     for doc in DOCS:
         assert doc.get("apiVersion"), doc
         assert doc.get("kind"), doc
-        if doc["kind"] != "Namespace":
+        if doc["kind"] in CLUSTER_SCOPED_KINDS:
+            # Admission policy objects are cluster-scoped; their binding must
+            # still narrow enforcement to this namespace via namespaceSelector.
+            if doc["kind"] == "ValidatingAdmissionPolicyBinding":
+                selector = (
+                    (doc.get("spec") or {}).get("matchResources", {}).get("namespaceSelector", {})
+                )
+                labels = selector.get("matchLabels", {})
+                assert labels.get("security.usoc/protected") == "true", doc
+        elif doc["kind"] != "Namespace":
             assert doc.get("metadata", {}).get("namespace") == "usoc-prod", doc
 
 
